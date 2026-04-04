@@ -1,15 +1,16 @@
 import {body ,validationResult} from "express-validator";
 
 
-function validate(req,res,next){
+function validate(req, res, next) {
     const errors = validationResult(req);
-    if(!errors.isEmpty()){
-        return res.status(400).json(
-            {
-                errors:errors.array()
-            }
-        )
-    };
+    if (!errors.isEmpty()) {
+        const firstError = errors.array()[0].msg;
+        return res.status(400).json({
+            message: firstError,
+            success: false,
+            err: "Validation Error"
+        });
+    }
     next();
 }
 
@@ -34,13 +35,13 @@ export const registerValidator = [
     .withMessage("Invalid email address"),
 
     body('password')
-    .trim()
-    .notEmpty()
-    .withMessage("Password is required")
-    .isLength({min:6})
-    .withMessage("Password must be at least 6 characters long")
-    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)
-    .withMessage("Password must contain at least one lowercase letter, one uppercase letter, one number, and one special character"),
+        .trim()
+        .notEmpty()
+        .withMessage("Password is required")
+        .isLength({ min: 8 })
+        .withMessage("Password must be at least 8 characters long")
+        .matches(/^(?=.*[A-Z])/)
+        .withMessage("Password must contain at least one uppercase letter"),
 
     validate
 ];

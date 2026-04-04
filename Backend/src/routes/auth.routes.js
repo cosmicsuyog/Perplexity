@@ -1,5 +1,5 @@
 import {Router} from "express";
-import {getMe, register,verifyEmail,login,logout} from "../controllers/auth.controller.js";
+import {getMe, register,verifyEmail,login,logout, resendVerification} from "../controllers/auth.controller.js";
 import {loginValidator, registerValidator} from "../validators/auth.validator.js";
 import { authUser } from "../middleware/auth.middleware.js";
 
@@ -17,5 +17,6 @@ authRouter.get('/get-me',authUser,getMe)
 
 
 authRouter.get('/verify-email',verifyEmail) 
+authRouter.post('/resend-verification', resendVerification) 
 
 export default authRouter;          

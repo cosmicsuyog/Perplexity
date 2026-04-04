@@ -11,12 +11,14 @@ export const Login = () => {
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
     const [theme, setTheme] = useState('light');
+    const [resendStatus, setResendStatus] = useState(null); // 'idle' | 'loading' | 'success' | 'error'
 
     const user = useSelector(state => state.auth.user);
     const loading = useSelector(state => state.auth.loading);
-    const authError = useSelector(state => state.auth.error); // Renamed to avoid collision with catch(error)
+    const authError = useSelector(state => state.auth.error);
+    const isUnverified = useSelector(state => state.auth.isUnverified);
 
-    const { handleLogin } = useAuth();
+    const { handleLogin, handleResendVerification } = useAuth();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -34,7 +36,17 @@ export const Login = () => {
             navigate('/'); // Now only navigates if handleLogin doesn't throw
         } catch (err) {
             console.error('Login failed:', err);
-            // Error is handled in the store by handleLogin
+        }
+    };
+
+    const onResendClick = async () => {
+        if (!email) return;
+        try {
+            setResendStatus('loading');
+            await handleResendVerification({ email });
+            setResendStatus('success');
+        } catch (err) {
+            setResendStatus('error');
         }
     };
 
@@ -142,9 +154,31 @@ export const Login = () => {
 
                     {authError && (
                         <div className="mb-6 p-4 bg-error-container text-on-error-container border-l-4 border-error font-label text-xs uppercase tracking-widest animate-shake">
+                            <div className="flex flex-col gap-3">
+                                <div className="flex items-center gap-2">
+                                    <span className="material-symbols-outlined text-sm">warning</span>
+                                    ERROR: {authError}
+                                </div>
+                                {isUnverified && (
+                                    <button
+                                        type="button"
+                                        onClick={onResendClick}
+                                        disabled={resendStatus === 'loading'}
+                                        className="self-start text-[10px] bg-error text-on-error px-3 py-1 font-bold hover:opacity-90 transition-all flex items-center gap-2"
+                                    >
+                                        <span className="material-symbols-outlined text-xs">forward_to_inbox</span>
+                                        {resendStatus === 'loading' ? 'TRANSMITTING...' : 'RESEND VERIFICATION LINK'}
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {resendStatus === 'success' && (
+                        <div className="mb-6 p-4 bg-primary-container text-on-primary-container border-l-4 border-primary font-label text-xs uppercase tracking-widest animate-in fade-in">
                             <div className="flex items-center gap-2">
-                                <span className="material-symbols-outlined text-sm">warning</span>
-                                ERROR: {authError}
+                                <span className="material-symbols-outlined text-sm">check_circle</span>
+                                SUCCESS: Verification link has been re-transmitted.
                             </div>
                         </div>
                     )}

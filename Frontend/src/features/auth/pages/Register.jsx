@@ -10,6 +10,8 @@ export const Register = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [theme, setTheme] = useState('light');
+    const [isRegistered, setIsRegistered] = useState(false);
+    const [localError, setLocalError] = useState(null);
 
     const user = useSelector(state => state.auth.user);
     const loading = useSelector(state => state.auth.loading);
@@ -56,6 +58,14 @@ export const Register = () => {
 
     const submitForm = async (event) => {
         event.preventDefault();
+        setLocalError(null);
+
+        // Client-side validation
+        const passwordRegex = /^(?=.*[A-Z]).{8,}$/;
+        if (!passwordRegex.test(password)) {
+            setLocalError("Password must be at least 8 characters long and contain at least one uppercase letter.");
+            return;
+        }
 
         const payload = {
             username,
@@ -65,12 +75,9 @@ export const Register = () => {
 
         try {
             await handleRegister(payload);
-            // On success, we can navigate to login or home. 
-            // Typically home if auto-logged in, but backend might require verification.
-            navigate('/'); 
+            setIsRegistered(true);
         } catch (error) {
             console.error('Registration failed:', error);
-            // Error is handled in the store by handleRegister
         }
     };
 
@@ -146,17 +153,42 @@ export const Register = () => {
                         <p className="text-on-surface-variant max-w-md leading-relaxed">Access the next generation of neural synthesis. Register your credentials to initialize the CosmicX environment.</p>
                     </div>
 
-                    {authError && (
+                    {(authError || localError) && (
                         <div className="mx-8 mb-6 p-4 bg-error-container text-on-error-container border-l-4 border-error font-label text-xs uppercase tracking-widest animate-shake">
                             <div className="flex items-center gap-2">
                                 <span className="material-symbols-outlined text-sm">warning</span>
-                                ERROR: {authError}
+                                ERROR: {localError || authError}
                             </div>
                         </div>
                     )}
 
-                    <form className="px-8 pb-12 space-y-8" onSubmit={submitForm}>
-                        <div className="space-y-2">
+                    {isRegistered ? (
+                        <div className="px-8 pb-12 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
+                            <div className="mb-8 flex justify-center">
+                                <div className="w-20 h-20 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center text-primary text-4xl animate-pulse">
+                                    <span className="material-symbols-outlined text-4xl">mail</span>
+                                </div>
+                            </div>
+                            <h2 className="text-3xl font-black uppercase tracking-tighter mb-4">Verification Sent</h2>
+                            <p className="text-on-surface-variant leading-relaxed mb-8">
+                                We've transmitted a specialized verification link to <span className="text-primary font-bold">{email}</span>. 
+                                Please authorize your account via that link to initialize your session.
+                            </p>
+                            <div className="space-y-4">
+                                <Link to="/login" className="block w-full bg-primary text-on-primary py-4 font-headline font-black uppercase tracking-widest hover:opacity-90 transition-all">
+                                    Return to Login
+                                </Link>
+                                <button 
+                                    onClick={() => setIsRegistered(false)} 
+                                    className="text-xs font-label font-bold uppercase text-outline hover:text-on-background transition-colors"
+                                >
+                                    I entered the wrong email
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <form className="px-8 pb-12 space-y-8" onSubmit={submitForm}>
+                            <div className="space-y-2">
                             <div className="flex justify-between items-end">
                                 <label className="font-label text-xs font-bold uppercase tracking-widest text-on-background">Username</label>
                                 <span className="font-label text-[10px] text-outline">REF_ID: AUTO</span>
@@ -223,9 +255,22 @@ export const Register = () => {
                         </div>
 
                         <div className="pt-4">
-                            <button type="submit" className="w-full bg-primary text-on-primary py-6 rounded-none font-black text-xl tracking-widest uppercase ink-line purple-glow active:scale-[0.98] transition-all flex items-center justify-center gap-3">
-                                Create Account
-                                <span className="material-symbols-outlined">arrow_forward</span>
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className={`w-full bg-primary text-on-primary py-6 rounded-none font-black text-xl tracking-widest uppercase ink-line purple-glow transition-all flex items-center justify-center gap-3 ${loading ? 'opacity-50 cursor-not-allowed' : 'active:scale-[0.98] hover:brightness-110'}`}
+                            >
+                                {loading ? (
+                                    <>
+                                        Initializing...
+                                        <span className="material-symbols-outlined animate-spin">sync</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        Create Account
+                                        <span className="material-symbols-outlined">arrow_forward</span>
+                                    </>
+                                )}
                             </button>
                             <div className="mt-6 flex justify-between items-center">
                                 <div className="h-[2px] bg-outline-variant flex-grow mr-4"></div>
@@ -234,6 +279,7 @@ export const Register = () => {
                             </div>
                         </div>
                     </form>
+                )}
 
                     <div className="bg-surface-container border-t-2 border-on-background px-8 py-4 flex justify-between items-center overflow-hidden">
                         <div className="flex gap-4">

@@ -7,6 +7,7 @@ const authSlice = createSlice({
         user:null,
         loading:true,
         error:null,
+        isUnverified:false,
     },
 
     reducers:{
@@ -18,9 +19,12 @@ const authSlice = createSlice({
             },
          setError:(state,action) =>{
             state.error = action.payload
+         },
+         setIsUnverified:(state,action) =>{
+            state.isUnverified = action.payload
          }
     }
 })
 
-export const {setUser,setLoading,setError} = authSlice.actions;
+export const {setUser,setLoading,setError,setIsUnverified} = authSlice.actions;
 export default authSlice.reducer;

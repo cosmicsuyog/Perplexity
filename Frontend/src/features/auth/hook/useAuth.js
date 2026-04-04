@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
-import {register ,login ,getMe, logout} from "../service/auth.api"
-import {setUser,setLoading,setError} from "../auth.slice"
+import {register ,login ,getMe, logout, resendVerification} from "../service/auth.api"
+import {setUser,setLoading,setError,setIsUnverified} from "../auth.slice"
 
 
 export function useAuth(){
@@ -12,7 +12,7 @@ export function useAuth(){
         try{
             dispatch(setLoading(true))
             const data = await register({email,password,username})
-            dispatch(setUser(data.user))
+            return data; // Return data for the component to show success message
         }catch(error){
             const message = error.response?.data?.message || "Registration failed";
             dispatch(setError(message));
@@ -29,10 +29,13 @@ export function useAuth(){
             dispatch(setLoading(true))
             const data = await login({email,password})
             dispatch(setUser(data.user))
-            dispatch(setError(null)); // Clear any previous errors on success
+            dispatch(setError(null));
+            dispatch(setIsUnverified(false)); // Reset on success
         }catch(error){
             const message = error.response?.data?.message || "Login failed";
-            dispatch(setError(message))
+            const isUnverified = error.response?.data?.isUnverified || false;
+            dispatch(setError(message));
+            dispatch(setIsUnverified(isUnverified));
             throw error; // Re-throw for component to handle
         }finally {
             dispatch(setLoading(false))
@@ -66,13 +69,28 @@ export function useAuth(){
         }finally {
             dispatch(setLoading(false))
         }
-    }   
+    }
+
+    async function handleResendVerification({ email }) {
+        try {
+            dispatch(setLoading(true));
+            const data = await resendVerification({ email });
+            return data;
+        } catch (error) {
+            const message = error.response?.data?.message || "Failed to resend verification";
+            dispatch(setError(message));
+            throw error;
+        } finally {
+            dispatch(setLoading(false));
+        }
+    }
 
 
     return {
         handleRegister,
         handleLogin,
         handleGetMe,
-        handleLogout
+        handleLogout,
+        handleResendVerification
     }
 }
