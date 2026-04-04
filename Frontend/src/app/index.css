@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Blueprint Palette */
+  --color-primary: #732ee4;
+  --color-primary-container: #d3bcff;
+  --color-on-primary: #ffffff;
+  
+  --color-background-light: #faf8ff;
+  --color-surface-container-light: #eaedff;
+  --color-surface-container-lowest-light: #ffffff;
+  
+  --color-background-dark: #131b2e;
+  --color-surface-container-dark: #1a233a;
+  --color-surface-container-lowest-dark: #0d121f;
+  
+  --color-on-background-light: #131b2e;
+  --color-on-background-dark: #faf8ff;
+
+  --color-outline: #7b757f;
+  --color-outline-variant: #dae2fd;
+
+  /* Support for existing system tokens */
+  --color-surface: var(--sys-surface);
+  --color-on-surface: var(--sys-on-surface);
+  --color-on-surface-variant: var(--sys-on-surface-variant);
+  --color-surface-container-low: var(--sys-surface-container-low);
+  --color-surface-container: var(--sys-surface-container);
+  --color-surface-container-highest: var(--sys-surface-container-highest);
+  --color-surface-container-lowest: var(--sys-surface-container-lowest);
+  --color-background: var(--sys-background);
+  --color-on-background: var(--sys-on-background);
+
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  :root {
+    --sys-surface: #faf8ff;
+    --sys-on-surface: #131b2e;
+    --sys-surface-container-low: #f2f3ff;
+    --sys-on-primary: #ffffff;
+    --sys-on-background: #131b2e;
+    --sys-surface-container: #eaedff;
+    --sys-background: #faf8ff;
+    --sys-on-surface-variant: #4a454e;
+    --sys-surface-container-lowest: #ffffff;
+    --sys-primary: #732ee4;
+    --sys-primary-container: #d3bcff;
+    --sys-outline: #7b757f;
+    --sys-outline-variant: #ccc4cf;
+  }
+
+  .dark {
+    --sys-background: #0d121f;
+    --sys-surface: #131b2e;
+    --sys-on-surface: #faf8ff;
+    --sys-on-background: #faf8ff;
+    --sys-surface-container: #1a233a;
+    --sys-surface-container-low: #1e263d;
+    --sys-surface-container-lowest: #0d121f;
+    --sys-primary: #732ee4;
+    --sys-on-surface-variant: #ccc4cf;
+  }
+
+  body {
+    @apply font-sans antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  /* Custom Blueprint Grid Background */
+  .blueprint-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(115, 46, 228, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(115, 46, 228, 0.1) 1px, transparent 1px);
+  }
+
+  .blueprint-grid-dark {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(115, 46, 228, 0.2) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(115, 46, 228, 0.2) 1px, transparent 1px);
+  }
+
+  .ink-line {
+    border: 2px solid var(--sys-on-background);
+  }
+
+  .glow-button {
+    box-shadow: 0 0 15px color-mix(in srgb, var(--sys-primary) 30%, transparent);
+  }
+  .glow-button:hover {
+    box-shadow: 0 0 25px color-mix(in srgb, var(--sys-primary) 50%, transparent);
+  }
+
+  .markdown-body p {
+    @apply mb-4 last:mb-0;
+  }
+  .markdown-body ul {
+    @apply list-disc pl-5 mb-4;
+  }
+  .markdown-body ol {
+    @apply list-decimal pl-5 mb-4;
+  }
+
+  /* Custom Scrollbar for CosmicX AI Theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.25);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 58, 237, 0.6);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.25) transparent;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+    padding: 15px;
+  }
+
+  body, html, #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: var(--sys-background) !important;
+    color: var(--sys-on-surface) !important;
+  }
+
+  .hide-on-print {
+    display: none !important;
+  }
+
+  .print-expand {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    max-height: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

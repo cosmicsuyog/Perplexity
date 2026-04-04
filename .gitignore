@@ -1,0 +1,26 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+**/.env
+
+# Dependencies
+/package-lock.json
+/Frontend/package-lock.json
+/Backend/package-lock.json
+
+# IDEs
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# OS files
+.DS_Store
+Thumbs.db
