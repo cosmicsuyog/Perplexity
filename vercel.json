@@ -1,18 +1,11 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "Backend/server.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "Frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
+  "functions": {
+    "Backend/server.js": {
+      "runtime": "@vercel/node",
+      "includeFiles": "Backend/src/**"
     }
-  ],
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
@@ -20,7 +13,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "Frontend/$1"
+      "destination": "/Frontend/dist/$1"
     }
   ]
 }
