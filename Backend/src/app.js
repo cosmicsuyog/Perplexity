@@ -21,14 +21,27 @@ app.use(cors(
     }
 ));
 
-// Health check
+// Health check and root route
 app.get("/", (req, res) => {
-    res.json({ message: "Server is running" });
+    res.status(200).json({
+        status: "success",
+        message: "Perplexity-AI Backend API is running",
+        version: "1.0.0",
+        timestamp: new Date().toISOString()
+    });
 });
 
 
 app.use("/api/auth", authRouter)
 app.use("/api/chats", chatRouter)
+
+// 404 Error handler
+app.use("*", (req, res) => {
+    res.status(404).json({
+        status: "error",
+        message: `Path ${req.originalUrl} not found on this server.`
+    });
+});
 
 
 
