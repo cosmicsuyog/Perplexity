@@ -1,8 +1,8 @@
 import axios from 'axios'
 
 const api = axios.create({
-    baseURL:"https://perplexity-ai-pearl.vercel.app/",
-    withCredentials:true,
+    baseURL: "/", // Use relative path for same-origin backend
+    withCredentials: true,
 })
 
 export async function register({email,username,password}){

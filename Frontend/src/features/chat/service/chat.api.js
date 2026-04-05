@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "https://perplexity-ai-pearl.vercel.app/",
+    baseURL: "/", // Use relative path for same-origin backend
     withCredentials: true,
 })
 
