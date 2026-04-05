@@ -41,7 +41,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/chats", chatRouter);
 
 // 404 Error handler for API
-app.use("/api/*", (req, res) => {
+app.use("/api", (req, res) => {
     res.status(404).json({
         status: "error",
         message: `API Path ${req.originalUrl} not found.`
