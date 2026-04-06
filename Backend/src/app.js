@@ -13,6 +13,7 @@ app.use(cookieParser());
 app.use(morgan("dev"));
 const allowedOrigins = [
     process.env.FRONTEND_URL,
+    "https://perplexity-1-huvh.onrender.com",
     "http://localhost:5173",
     "http://localhost:3000"
 ].filter(Boolean);
