@@ -17,6 +17,15 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE"]
 }));
 
+// Health Checks and Welcome Route
+app.get("/", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "Perplexity-AI API is online and the server is healthy!",
+        healthCheck: "/api/health"
+    });
+});
+
 // API Routes
 app.get("/api/health", (req, res) => {
     res.status(200).json({
