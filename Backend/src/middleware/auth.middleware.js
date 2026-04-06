@@ -34,12 +34,12 @@ export async function authUser(req,res,next){
         req.user = decoded;
 
         next();
-    }catch(error){
-        console.log(error);
-        res.status(500).json({
-            message:"Invalid or expired token",
-            success:false,
+    } catch (error) {
+        console.log("Auth Error:", error.message);
+        res.status(401).json({
+            message: "Invalid or expired token",
+            success: false,
             err: "Invalid token"
-        })  
+        })
     }
 }

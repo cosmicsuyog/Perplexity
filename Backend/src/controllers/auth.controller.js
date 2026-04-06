@@ -30,7 +30,8 @@ export async function register(req, res) {
     }, process.env.JWT_SECRET, { expiresIn: '1h' })
 
 
-    const verificationUrl = `http://localhost:3000/api/auth/verify-email?token=${encodeURIComponent(emailVerificationToken)}`;
+    const backendUrl = process.env.NODE_ENV === "DEVELOPMENT" ? "http://localhost:3000" : "https://perplexity-iwx0.onrender.com";
+    const verificationUrl = `${backendUrl}/api/auth/verify-email?token=${encodeURIComponent(emailVerificationToken)}`;
 
     // Log the link for developer convenience
     console.log("\n------------------------------------------------");
@@ -107,7 +108,12 @@ export async function login(req, res) {
         username: user.username,
     }, process.env.JWT_SECRET, { expiresIn: "7d" })
 
-    res.cookie("token", token)
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: true, // Required for sameSite: 'none'
+        sameSite: 'none',
+        maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    })
 
 
     res.status(200).json({
@@ -188,7 +194,7 @@ export async function verifyEmail(req, res) {
                 <div style="font-family: sans-serif; padding: 40px; text-align: center;">
                     <h1>Account Already Active</h1>
                     <p>An account with this email or username has already been initialized.</p>
-                    <a href="http://localhost:5173/login" style="color: #6200ee;">Proceed to Login</a>
+                    <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}/login" style="color: #6200ee;">Proceed to Login</a>
                 </div>
             `);
         }
@@ -206,7 +212,7 @@ export async function verifyEmail(req, res) {
             <h1 style="color: #6200ee;">Verification Successful</h1>
             <p>Welcome, <strong>${user.username}</strong>! Your account has been successfully initialized in the CosmicX environment.</p>
             <div style="margin-top: 30px;">
-                <a href="http://localhost:5173/login" 
+                <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}/login" 
                    style="background-color: #6200ee; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold;">
                    PROCEED TO LOGIN
                 </a>
@@ -255,7 +261,8 @@ export async function resendVerification(req, res) {
             email: user.email,
         }, process.env.JWT_SECRET, { expiresIn: '1h' });
 
-        const verificationUrl = `http://localhost:3000/api/auth/verify-email?token=${encodeURIComponent(emailVerificationToken)}`;
+        const backendUrl = process.env.NODE_ENV === "DEVELOPMENT" ? "http://localhost:3000" : "https://perplexity-iwx0.onrender.com";
+        const verificationUrl = `${backendUrl}/api/auth/verify-email?token=${encodeURIComponent(emailVerificationToken)}`;
 
         // Log the link for developer convenience
         console.log("\n------------------------------------------------");
