@@ -26,7 +26,7 @@ const BlueprintLoader = () => (
           className="text-sm font-bold tracking-widest"
           style={{ color: 'var(--sys-on-surface)', fontFamily: 'Space Grotesk, sans-serif' }}
         >
-          MOONDU
+          COSMICX AI
         </p>
         <p
           className="text-[10px] tracking-widest mt-1 opacity-60"
