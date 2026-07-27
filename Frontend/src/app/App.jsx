@@ -9,7 +9,7 @@ const AppWrapper = () => {
   useEffect(() => {
     // Resolve auth state on every page load / refresh
     handleGetMe()
-  }, [])
+  }, [handleGetMe])
 
   return <RouterProvider router={router} />
 }

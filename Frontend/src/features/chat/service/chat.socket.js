@@ -1,13 +1,13 @@
 import { io } from "socket.io-client";
-import { addNewMessage } from "../chat.slice";
+import { addNewMessage, appendMessageChunk } from "../chat.slice";
+import { API_BASE_URL } from "./api.config";
 
 let socket;
 
 export const initializeSocketConnection = (dispatch) => {
     if (socket) return; // Prevent multiple connections
 
-    const socketUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
-    socket = io(socketUrl, {
+    socket = io(API_BASE_URL, {
         withCredentials: true,
     });
 
@@ -17,8 +17,20 @@ export const initializeSocketConnection = (dispatch) => {
 
     socket.on("aiMessage", (data) => {
         console.log("Received AI message via socket:", data);
-        const { chatId, content, role } = data;
-        dispatch(addNewMessage({ chatId, content, role }));
+        const { chatId, id, content, role } = data;
+        dispatch(addNewMessage({ chatId, id, content, role }));
+    });
+
+    socket.on("aiMessageChunk", (data) => {
+        console.log("Received AI message chunk via socket:", data);
+        const { chatId, id, content, role } = data;
+        dispatch(appendMessageChunk({ chatId, id, content, role }));
+    });
+
+    socket.on("aiMessageComplete", (data) => {
+        console.log("Received AI message complete signal:", data);
+        const { chatId, id, content, role } = data;
+        dispatch(addNewMessage({ chatId, id, content, role }));
     });
 
     socket.on("disconnect", () => {

@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {getMe, register,verifyEmail,login,logout, resendVerification} from "../controllers/auth.controller.js";
 import {loginValidator, registerValidator} from "../validators/auth.validator.js";
-import { authUser } from "../middleware/auth.middleware.js";
+import { authUser } from "../middlewares/auth.middleware.js";
 
 const authRouter = Router();
 

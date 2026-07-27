@@ -1,169 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&display=swap");
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @theme {
-  --font-sans: "Epilogue", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+    --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Barlow", ui-monospace, SFMono-Regular, monospace;
+    --font-bebas: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
+    --font-barlow: "Barlow", ui-sans-serif, system-ui, sans-serif;
 
-  /* Custom Blueprint Palette */
-  --color-primary: #732ee4;
-  --color-primary-container: #d3bcff;
-  --color-on-primary: #ffffff;
-  
-  --color-background-light: #faf8ff;
-  --color-surface-container-light: #eaedff;
-  --color-surface-container-lowest-light: #ffffff;
-  
-  --color-background-dark: #131b2e;
-  --color-surface-container-dark: #1a233a;
-  --color-surface-container-lowest-dark: #0d121f;
-  
-  --color-on-background-light: #131b2e;
-  --color-on-background-dark: #faf8ff;
+    --color-primary: #f0f0fa;
+    --color-primary-container: rgba(240, 240, 250, 0.1);
+    --color-on-primary: #ffffff;
 
-  --color-outline: #7b757f;
-  --color-outline-variant: #dae2fd;
+    --color-background-light: #000000;
+    --color-surface-container-light: rgba(240, 240, 250, 0.08);
+    --color-surface-container-lowest-light: #000000;
 
-  /* Support for existing system tokens */
-  --color-surface: var(--sys-surface);
-  --color-on-surface: var(--sys-on-surface);
-  --color-on-surface-variant: var(--sys-on-surface-variant);
-  --color-surface-container-low: var(--sys-surface-container-low);
-  --color-surface-container: var(--sys-surface-container);
-  --color-surface-container-highest: var(--sys-surface-container-highest);
-  --color-surface-container-lowest: var(--sys-surface-container-lowest);
-  --color-background: var(--sys-background);
-  --color-on-background: var(--sys-on-background);
+    --color-background-dark: #000000;
+    --color-surface-container-dark: rgba(240, 240, 250, 0.08);
+    --color-surface-container-lowest-dark: #000000;
 
-  --radius-DEFAULT: 0.25rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-full: 9999px;
+    --color-on-background-light: #f0f0fa;
+    --color-on-background-dark: #f0f0fa;
+
+    --color-outline: rgba(240, 240, 250, 0.35);
+    --color-outline-variant: rgba(240, 240, 250, 0.18);
+
+    /* Support for existing system tokens */
+    --color-surface: var(--sys-surface);
+    --color-on-surface: var(--sys-on-surface);
+    --color-on-surface-variant: var(--sys-on-surface-variant);
+    --color-surface-container-low: var(--sys-surface-container-low);
+    --color-surface-container: var(--sys-surface-container);
+    --color-surface-container-highest: var(--sys-surface-container-highest);
+    --color-surface-container-lowest: var(--sys-surface-container-lowest);
+    --color-background: var(--sys-background);
+    --color-on-background: var(--sys-on-background);
+
+    --radius-DEFAULT: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-full: 9999px;
 }
 
 @layer base {
-  :root {
-    --sys-surface: #faf8ff;
-    --sys-on-surface: #131b2e;
-    --sys-surface-container-low: #f2f3ff;
-    --sys-on-primary: #ffffff;
-    --sys-on-background: #131b2e;
-    --sys-surface-container: #eaedff;
-    --sys-background: #faf8ff;
-    --sys-on-surface-variant: #4a454e;
-    --sys-surface-container-lowest: #ffffff;
-    --sys-primary: #732ee4;
-    --sys-primary-container: #d3bcff;
-    --sys-outline: #7b757f;
-    --sys-outline-variant: #ccc4cf;
-  }
+    :root {
+        --sys-surface: #000000;
+        --sys-on-surface: #f0f0fa;
+        --sys-surface-container-low: rgba(0, 0, 0, 0.64);
+        --sys-on-primary: #ffffff;
+        --sys-on-background: #f0f0fa;
+        --sys-surface-container: rgba(240, 240, 250, 0.1);
+        --sys-background: #000000;
+        --sys-on-surface-variant: rgba(240, 240, 250, 0.55);
+        --sys-surface-container-lowest: #000000;
+        --sys-primary: #f0f0fa;
+        --sys-primary-container: rgba(240, 240, 250, 0.1);
+        --sys-outline: rgba(240, 240, 250, 0.35);
+        --sys-outline-variant: rgba(240, 240, 250, 0.18);
+        --white-100: #ffffff;
+    }
 
-  .dark {
-    --sys-background: #0d121f;
-    --sys-surface: #131b2e;
-    --sys-on-surface: #faf8ff;
-    --sys-on-background: #faf8ff;
-    --sys-surface-container: #1a233a;
-    --sys-surface-container-low: #1e263d;
-    --sys-surface-container-lowest: #0d121f;
-    --sys-primary: #732ee4;
-    --sys-on-surface-variant: #ccc4cf;
-  }
+    .dark {
+        --sys-background: #000000;
+        --sys-surface: #000000;
+        --sys-on-surface: #f0f0fa;
+        --sys-on-background: #f0f0fa;
+        --sys-surface-container: rgba(240, 240, 250, 0.1);
+        --sys-surface-container-low: rgba(0, 0, 0, 0.64);
+        --sys-surface-container-lowest: #000000;
+        --sys-primary: #f0f0fa;
+        --sys-on-surface-variant: rgba(240, 240, 250, 0.55);
+    }
 
-  body {
-    @apply font-sans antialiased transition-colors duration-300;
-  }
+    html {
+        background: #000000;
+    }
+
+    body {
+        @apply font-sans antialiased transition-colors duration-300;
+        background: #000000;
+        color: #f0f0fa;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    input,
+    textarea,
+    button {
+        font: inherit;
+    }
+
+    input,
+    textarea {
+        text-transform: none;
+        letter-spacing: 0.04em;
+    }
 }
 
 @layer utilities {
-  /* Custom Blueprint Grid Background */
-  .blueprint-grid {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(115, 46, 228, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(115, 46, 228, 0.1) 1px, transparent 1px);
-  }
+    .font-bebas {
+        font-family: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
+    }
 
-  .blueprint-grid-dark {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(115, 46, 228, 0.2) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(115, 46, 228, 0.2) 1px, transparent 1px);
-  }
+    .font-barlow {
+        font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    }
 
-  .ink-line {
-    border: 2px solid var(--sys-on-background);
-  }
+    .ops-visual {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.82),
+                rgba(0, 0, 0, 0.46) 48%,
+                rgba(0, 0, 0, 0.86)
+            ),
+            linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.9)),
+            repeating-linear-gradient(
+                0deg,
+                rgba(240, 240, 250, 0.07) 0 1px,
+                transparent 1px 48px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                rgba(240, 240, 250, 0.055) 0 1px,
+                transparent 1px 64px
+            ),
+            linear-gradient(
+                135deg,
+                rgba(240, 240, 250, 0.16) 0 1px,
+                transparent 1px 18px
+            ),
+            #000000;
+        background-size:
+            auto,
+            auto,
+            auto,
+            auto,
+            36px 36px,
+            auto;
+    }
 
-  .glow-button {
-    box-shadow: 0 0 15px color-mix(in srgb, var(--sys-primary) 30%, transparent);
-  }
-  .glow-button:hover {
-    box-shadow: 0 0 25px color-mix(in srgb, var(--sys-primary) 50%, transparent);
-  }
+    .ops-ghost {
+        background: rgba(240, 240, 250, 0.1);
+        border: 1px solid rgba(240, 240, 250, 0.35);
+        color: #f0f0fa;
+        border-radius: 32px;
+        transition:
+            background 180ms ease,
+            color 180ms ease,
+            border-color 180ms ease;
+    }
 
-  .markdown-body p {
-    @apply mb-4 last:mb-0;
-  }
-  .markdown-body ul {
-    @apply list-disc pl-5 mb-4;
-  }
-  .markdown-body ol {
-    @apply list-decimal pl-5 mb-4;
-  }
+    .ops-ghost:hover {
+        background: rgba(240, 240, 250, 0.18);
+        color: var(--white-100);
+        border-color: rgba(240, 240, 250, 0.55);
+    }
 
-  /* Custom Scrollbar for CosmicX AI Theme */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
+    .ops-label {
+        font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(240, 240, 250, 0.44);
+    }
 
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
+    .ops-body {
+        font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        line-height: 1.7;
+        letter-spacing: 0.14em;
+        color: rgba(240, 240, 250, 0.72);
+        text-transform: uppercase;
+    }
 
-  ::-webkit-scrollbar-thumb {
-    background: rgba(139, 92, 246, 0.25);
-    border-radius: 10px;
-    transition: background 0.3s ease;
-  }
+    .ink-line,
+    .glow-button {
+        border: 1px solid rgba(240, 240, 250, 0.35);
+        box-shadow: none;
+    }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(124, 58, 237, 0.6);
-  }
+    .markdown-body p {
+        @apply mb-4 last:mb-0;
+    }
+    .markdown-body ul {
+        @apply list-disc pl-5 mb-4;
+    }
+    .markdown-body ol {
+        @apply list-decimal pl-5 mb-4;
+    }
 
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(139, 92, 246, 0.25) transparent;
-  }
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(240, 240, 250, 0.25);
+        border-radius: 10px;
+        transition: background 0.3s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(240, 240, 250, 0.55);
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(240, 240, 250, 0.25) transparent;
+    }
+}
+
+@keyframes upload-indeterminate {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(300%);
+    }
 }
 
 @media print {
-  @page {
-    margin: 0;
-    padding: 15px;
-  }
+    @page {
+        margin: 0;
+        padding: 15px;
+    }
 
-  body, html, #root {
-    height: auto !important;
-    overflow: visible !important;
-    background: var(--sys-background) !important;
-    color: var(--sys-on-surface) !important;
-  }
+    body,
+    html,
+    #root {
+        height: auto !important;
+        overflow: visible !important;
+        background: var(--sys-background) !important;
+        color: var(--sys-on-surface) !important;
+    }
 
-  .hide-on-print {
-    display: none !important;
-  }
+    .hide-on-print {
+        display: none !important;
+    }
 
-  .print-expand {
-    height: auto !important;
-    overflow: visible !important;
-    display: block !important;
-    max-height: none !important;
-  }
+    .print-expand {
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+        max-height: none !important;
+    }
 
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
 }

@@ -11,6 +11,10 @@ const chatSchema = new mongoose.Schema(
             type:String,
             default:"New Chat",
             trim:true,
+        },
+        pinned:{
+            type:Boolean,
+            default:false,
         }
     },
     {timestamps:true}
